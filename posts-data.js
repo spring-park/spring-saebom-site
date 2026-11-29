@@ -4,6 +4,13 @@
  */
 window.POSTS = [
   {
+    slug: "qualit-topic-modeling",
+    title: "Understanding QualIT: LLM-Enhanced Topic Modeling",
+    date: "2026-11-29",
+    excerpt: "A comparison of LDA and BERTopic and a step-by-step review of QualIT, the LLM-enhanced topic modeling method proposed by Kapoor et al. (2024).",
+    tag: "Data Science",
+  },
+  {
     slug: "cho-et-al-multiresolution-trade-communities",
     title: "Mapping Trade Communities Across Resolutions: Cho et al. (2023)",
     date: "2026-11-08",
