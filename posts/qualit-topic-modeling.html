@@ -1,43 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Understanding QualIT: LLM-Enhanced Topic Modeling</title>
-<style>
-:root{color-scheme:light;--ink:#202c39;--muted:#5c6876;--accent:#1a5965;--line:#dbe3e8;--wash:#f3f7f8}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:17px/1.72 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:820px;margin:auto;padding:54px 28px 72px}header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}.eyebrow{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent)}h1{font-size:clamp(2rem,5vw,3.05rem);line-height:1.14;letter-spacing:-.035em;margin:12px 0 16px}h2{font-size:1.55rem;letter-spacing:-.025em;line-height:1.3;margin:42px 0 14px}h3{font-size:1.15rem;line-height:1.4;margin:28px 0 8px}p{margin:0 0 16px}a{color:var(--accent);text-underline-offset:3px}.meta{color:var(--muted);font-size:.94rem;margin:0}.concepts{background:var(--wash);border-left:3px solid var(--accent);padding:14px 20px;margin:20px 0}.concepts p:last-child{margin-bottom:0}.flow{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--wash);padding:22px 12px;border-radius:8px;margin:22px 0}.stage{border:1px solid #b9ccd1;background:white;border-radius:6px;padding:9px 14px;text-align:center;max-width:420px;width:100%;font-weight:600;font-size:.91rem}.arrow{color:var(--accent);font-size:1.05rem;line-height:1}.branches{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:600px}.branch{display:flex;flex-direction:column;align-items:center;gap:8px}.branch .stage{height:100%;display:flex;align-items:center;justify-content:center}.note{color:var(--muted);font-size:.82rem;text-align:center;margin:6px 0 0}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.92rem}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}thead th{background:var(--wash)}footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;font-size:.9rem;color:var(--muted)}@media(max-width:480px){main{padding:30px 20px 45px}.stage{font-size:.82rem;padding:8px}th,td{padding:7px;font-size:.85rem}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding QualIT: LLM-Enhanced Topic Modeling — Saebom Park</title>
+<meta name="description" content="A comparison of LDA and BERTopic and a step-by-step review of QualIT, the LLM-enhanced topic modeling method proposed by Kapoor et al. (2024).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
 </head>
-<body><main>
-<header><div class="eyebrow">CSI 500 · Article Review</div><h1>Understanding QualIT: LLM-Enhanced Topic Modeling</h1><p class="meta">Based on Kapoor et al. (2024)</p></header>
-<p>Topic modeling is used to identify hidden themes in large collections of unstructured text. Kapoor et al. (2024) propose the Qualitative Insights Tool (QualIT), which combines large language models (LLMs) with clustering techniques to address limitations of existing approaches.</p>
-<h2>1. Existing Topic Modeling Methods</h2>
-<h3>Latent Dirichlet Allocation (LDA)</h3>
-<p>LDA is a generative probabilistic model in which each document in a corpus is composed of a mixture of latent topics. Each topic is represented by a unique probability distribution over the vocabulary. One advantage of LDA is that a single document can contain multiple topics. This model allows researchers to uncover the underlying thematic structure of the corpus.</p>
-<p>However, one limitation of LDA is that the number of topics to be extracted must be specified as an input parameter, and there is no universally optimal approach to determining this number. Too few topics may fail to capture the nuances of the data, while too many topics may lead to overfitting and poor generalization.</p>
-<p>LDA learns topic-word distributions from word co-occurrence patterns. Its bag-of-words representation makes it difficult to capture word order, contextual nuances, and ambiguity in natural language.</p>
-<h3>BERTopic</h3>
-<p>BERTopic is a clustering-based topic modeling approach that leverages deep neural networks to capture subtle semantic and pragmatic features of language. It also demonstrates strong generalization capabilities through <strong>transfer learning</strong>.</p>
-<p>However, BERTopic has limitations, such as <strong>word representation overload</strong> and the generation of only one topic per document. The latter can be problematic because a document may contain multiple topics in reality.</p>
-<div class="concepts"><p><strong>Transfer Learning:</strong> A technique that applies knowledge gained from a pre-trained model to a new task or dataset.</p><p><strong>Word Representation Overload:</strong> A potential issue in which excessive or redundant words make a topic representation more difficult to interpret. This is an interpretation of the limitation mentioned in the paper, which does not define the term in detail.</p></div>
-<h2>2. Step-by-Step Procedure of QualIT</h2>
-<div class="flow" role="img" aria-label="QualIT workflow: text data, LLM key-phrase extraction, hallucination filtering, main clustering, main topic extraction and subclustering with subtopic generation, merge topics, final output.">
-<div class="stage">Text data</div><div class="arrow">↓</div><div class="stage">Key-phrase extraction with LLM</div><div class="arrow">↓</div><div class="stage">Hallucination check</div><div class="arrow">↓</div><div class="stage">Primary clustering</div><div class="arrow">↓</div><div class="branches"><div class="branch"><div class="stage">Main topic extraction with LLM</div></div><div class="branch"><div class="stage">Sub-clustering within each cluster</div><div class="arrow">↓</div><div class="stage">Sub-topic generation with LLM</div></div></div><div class="arrow">↓</div><div class="stage">Merge main and sub-topics</div><div class="arrow">↓</div><div class="stage">Final output</div><p class="note">Workflow adapted from Figure 1 in Kapoor et al. (2024).</p></div>
-<h3>Step 1. Key-Phrase Extraction</h3>
-<p>The LLM uses the prompt that defines a specific role as an input. It analyzes the content of each document, identifying recurring patterns and topics. Guided by the prompt, the LLM extracts key phrases relevant to the defined role. These key phrases help capture the nuanced aspects of the main subject matter.</p>
-<p>The LLM can extract multiple key phrases from a single document. This provides an advantage over existing methods such as BERTopic, which typically assign only one topic to each document, even though real-world documents may contain multiple topics.</p>
-<h3>Step 2. Hallucination Check</h3>
-<p>Convert the original text and extracted key phrases into embeddings using the Amazon Titan model. Use cosine similarity to measure how well the extracted content aligns with the source text. In the paper, key phrases with coherence scores below 10% are removed as potential hallucinations. This filtering step reduces irrelevant or unsupported content before clustering, although it does not guarantee factual accuracy.</p>
-<h3>Step 3. Primary Clustering and Main Topic Generation</h3>
-<p>Apply K-Means clustering to representations of the retained key phrases rather than the original documents. The authors use the amount of data and the silhouette score to help select the number of clusters. The silhouette score measures how well samples fit their assigned clusters relative to the nearest alternative cluster. Pass the grouped key phrases from each cluster to the LLM to generate a main topic representing its overall theme.</p>
-<h3>Step 4. Sub-Clustering and Sub-Topic Generation</h3>
-<p>Apply clustering again within each primary cluster to identify more specific themes. Provide the condensed content of each sub-cluster to the LLM and generate a sub-topic that represents its finer thematic differences.</p>
-<h3>Step 5. Merge Main and Sub-Topics</h3>
-<p>Combine the generated main topics and their associated sub-topics into a final output. This structure provides both a broad overview and more detailed insights into the text collection.</p>
-<h2>3. Results and Limitations</h2>
-<p>In the 20 Newsgroups experiment, QualIT achieved higher topic coherence and topic diversity than both benchmarks at 20 topics.</p>
-<table><thead><tr><th>Model</th><th>Topic coherence</th><th>Topic diversity</th></tr></thead><tbody><tr><td>LDA</td><td>57.0%</td><td>72.0%</td></tr><tr><td>BERTopic</td><td>65.0%</td><td>85.0%</td></tr><tr><td><strong>QualIT</strong></td><td><strong>70.0%</strong></td><td><strong>95.5%</strong></td></tr></tbody></table>
-<p class="note">Source: Kapoor et al. (2024), Table 3, 20-topic configuration.</p>
-<p>However, BERTopic had slightly higher coherence at 40 and 50 topics. QualIT also took approximately two to three hours, compared with about 30 minutes for BERTopic in the reported experiment. The authors suggest exploring HDBSCAN as an alternative to K-Means.</p>
-<footer><strong>Reference</strong><br>Kapoor, S., Gil, A., Bhaduri, S., Mittal, A., &amp; Mulkar, R. (2024). <a href="https://arxiv.org/abs/2409.15626">Qualitative Insights Tool (QualIT): LLM Enhanced Topic Modeling.</a> arXiv:2409.15626.</footer>
-</main></body></html>
+<body>
+<nav class="nav">
+  <a class="nav__brand" href="../index.html">Saebom Park</a>
+  <ul class="nav__links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../cv.html">CV</a></li>
+    <li><a href="../blog.html" aria-current="page">Blog</a></li>
+  </ul>
+</nav>
+<main class="page page--narrow">
+  <article>
+    <header class="post-header">
+      <a class="post-header__back" href="../blog.html">&larr; Back to blog</a>
+      <div class="post-header__meta">
+        <time datetime="2026-11-29">Nov 29, 2026</time>
+        <span>·</span>
+        <span>Data Science</span>
+      </div>
+      <h1 class="post-header__title">Understanding QualIT: LLM-Enhanced Topic Modeling</h1>
+    </header>
+    <div class="post-content">
+      <h2>1. Introduction</h2>
+      <p>Topic modeling is a technique for extracting latent thematic structures from unstructured text data. By systematically identifying and categorizing patterns within the text, it uncovers themes and perspectives that may not be immediately apparent to human analysts.</p>
+      <p>However, traditional topic modeling methods rely heavily on predefined rules and statistical patterns, making it difficult to capture contextual nuances and ambiguities inherent in natural language. Recent advancements in LLMs have introduced more advanced approaches, such as BERTopic.</p>
+      <p>To further overcome existing limitations, <a href="https://arxiv.org/abs/2409.15626">Kapoor et al. (2024)</a> propose QualIT, which integrates LLMs with clustering techniques.</p>
+
+      <h2>2. Existing Topic Modeling Methods</h2>
+      <h3>2.1. Latent Dirichlet Allocation (LDA)</h3>
+      <p>LDA is a generative probabilistic model in which each document in a corpus is composed of a mixture of latent topics. Each topic is represented by a unique probability distribution over the vocabulary. The model learns these topic-word distributions by leveraging the co-occurrence patterns of words within the documents. One advantage of LDA is that a single document can contain multiple topics. This model allows researchers to uncover the underlying thematic structure of the corpus.</p>
+      <p>However, one limitation of LDA is that the number of topics to be extracted must be specified as an input parameter, and there is no universally optimal approach to determining this number. Too few topics may fail to capture the nuances of the data, while too many topics may lead to overfitting and poor generalization. Another limitation is its bag-of-words approach, which makes it difficult to capture contextual nuances and ambiguities.</p>
+
+      <h3>2.2. BERTopic</h3>
+      <p>BERTopic is a clustering-based topic modeling approach that leverages deep neural networks to capture subtle semantic and pragmatic features of language. It also demonstrates strong generalization capabilities through <strong>transfer learning</strong>.</p>
+      <p>However, BERTopic has limitations, such as <strong>word representation overload</strong> and the generation of only one topic per document. The latter can be problematic because a document may contain multiple topics in reality.</p>
+      <p><strong>Key Concepts</strong></p>
+      <ul>
+        <li><strong>Transfer Learning:</strong> A technique that applies knowledge gained from a pre-trained model to a new task or dataset.</li>
+        <li><strong>Word Representation Overload:</strong> A potential issue in which excessive or redundant words in a topic representation make the topic more difficult to interpret. The paper mentions this limitation but does not define the term in detail.</li>
+      </ul>
+
+      <h2>3. Proposed Method: QualIT</h2>
+      <h3>Step 1. Key-Phrase Extraction</h3>
+      <p>The LLM uses a prompt that defines a specific role as an input. It analyzes the content of each document, identifying recurring patterns and topics. Guided by the prompt, the LLM extracts key phrases relevant to the defined role. These key phrases help capture the nuanced aspects of the main subject matter.</p>
+      <p>The LLM can extract multiple key phrases from a single document. This provides an advantage over existing methods such as BERTopic, which typically assign only one topic to each document, even though real-world documents may contain multiple topics.</p>
+
+      <h3>Step 2. Hallucination Check</h3>
+      <p>The purpose of this step is to identify and remove potential hallucinations, which indicate errors in topic extraction. A coherence score is calculated to check the consistency and relevance of the extracted key phrases.</p>
+      <p>Both the original text and the key phrases extracted by the LLM are converted into embeddings using the Amazon Titan model. The coherence score is then calculated using <strong>cosine similarity</strong> between these embeddings.</p>
+      <p>Key phrases with coherence scores below 10% are considered potential hallucinations and are removed before proceeding to the clustering stage.</p>
+
+      <h3>Step 3. Clustering</h3>
+      <p>QualIT uses a partitional clustering algorithm called K-Means to group the extracted key phrases rather than directly clustering the original documents. This approach reduces noise and the influence of irrelevant data. It also reduces the need for manual data cleaning, such as stopword and punctuation removal, and groups documents with similar underlying topics even if they are not textually identical.</p>
+      <p><strong>3.1. Clustering for Main Topics</strong></p>
+      <p>First, primary clusters are created using K-Means. The key phrases within each cluster are then passed to another LLM prompt to generate a main topic that represents the overall theme of the cluster.</p>
+      <p><strong>3.2. Clustering for Sub-topics</strong></p>
+      <p>The clustering algorithm is reapplied within each primary cluster to identify more specific sub-clusters. The LLM is then prompted again to generate sub-topics that represent the more detailed themes within each sub-cluster.</p>
+      <p><strong>3.3. Determining the Number of Clusters</strong></p>
+      <p>One limitation of K-Means is that the number of clusters must be specified as an input parameter. To address this limitation, QualIT uses the <strong>Silhouette Score</strong> to automatically determine an appropriate number of clusters.</p>
+      <p>The Silhouette Score compares the average distance between a data point and other points within its own cluster with the average distance to points in the nearest neighboring cluster. By evaluating clustering quality, it helps determine an appropriate number of clusters (K).</p>
+
+      <h2>4. Results and Limitations</h2>
+      <h3>Results</h3>
+      <p>The authors evaluated QualIT using the 20 NewsGroups dataset, measuring Topic Coherence (TC) and Topic Diversity (TD).</p>
+      <p>Overall, QualIT outperformed both LDA and BERTopic in terms of TC and TD. When the number of topics was set to 20, QualIT achieved 70% topic coherence and 95.5% topic diversity.</p>
+      <p>Human evaluators also agreed on topic classifications more frequently with QualIT's outputs than with those of the benchmark models, suggesting that QualIT produces more interpretable topics.</p>
+      <h3>Limitations and Future Work</h3>
+      <p>One major limitation of QualIT is its computational efficiency when processing large datasets. While BERTopic takes approximately 30 minutes, QualIT takes 2–3 hours in the reported comparison.</p>
+      <p>The authors also suggest exploring <strong>HDBSCAN</strong> as an alternative to K-Means to better identify complex and nuanced patterns in the data.</p>
+
+      <h2>5. Conclusion</h2>
+      <p>QualIT represents an advancement in the extraction and analysis of qualitative insights from unstructured text data. LLMs extract meaningful key phrases and reduce noise, while clustering algorithms organize these phrases into main topics and sub-topics.</p>
+      <p>The integration of LLMs and clustering techniques demonstrates the potential to more efficiently and effectively extract meaningful insights from large volumes of unstructured text data.</p>
+
+      <h2>Reference</h2>
+      <p>Kapoor, S., Gil, A., Bhaduri, S., Mittal, A., &amp; Mulkar, R. (2024). <a href="https://arxiv.org/abs/2409.15626">Qualitative Insights Tool (QualIT): LLM Enhanced Topic Modeling.</a> arXiv:2409.15626.</p>
+    </div>
+  </article>
+  <footer class="page__footer">
+    <span>© 2026 Saebom Park</span>
+    <a href="../blog.html">&larr; All posts</a>
+  </footer>
+</main>
+</body>
+</html>
