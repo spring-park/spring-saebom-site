@@ -4,6 +4,13 @@
  */
 window.POSTS = [
   {
+    slug: "us-migration-network",
+    title: "Multiresolution Community Analysis of the U.S. Migration Network",
+    date: "2026-11-29",
+    excerpt: "Exploring U.S. county migration through multiresolution community detection, hierarchical clustering, and membership inconsistency.",
+    tag: "Data Science",
+  },
+  {
     slug: "qualit-topic-modeling",
     title: "Understanding QualIT: LLM-Enhanced Topic Modeling",
     date: "2026-11-29",
