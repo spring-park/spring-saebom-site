@@ -4,6 +4,13 @@
  */
 window.POSTS = [
   {
+    slug: "comparing-lda-bertopic-and-qualit",
+    title: "Comparing LDA, BERTopic, and QualIT for Topic Modeling",
+    date: "2026-12-11",
+    excerpt: "A comparison of LDA, BERTopic, and QualIT using 1,000 Amazon All Beauty reviews, with hierarchical topic analysis, keyword comparisons, and coherence and diversity scores.",
+    tag: "Data Science",
+  },
+  {
     slug: "us-migration-network",
     title: "Multiresolution Community Analysis of the U.S. Migration Network",
     date: "2026-11-29",
